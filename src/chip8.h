@@ -12,5 +12,6 @@ public:
     uint8_t sp = 0;
     uint8_t delay_timer = 0;
     uint8_t sound_timer = 0;
-    uint8_t display[2048] = {};
+    uint8_t display[64 * 32] = {};
+    uint8_t keypad[16] = {};
 };
