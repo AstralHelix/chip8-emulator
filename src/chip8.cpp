@@ -2,6 +2,8 @@
 #include <fstream>
 #include <string>
 #include <cstdint>
+#include <iostream>
+#include <iomanip>
 
 bool Chip8::loadProgram(const std::string& path)
 {
@@ -26,9 +28,18 @@ uint8_t x = (opcode & 0x0F00) >> 8;
 uint8_t y = (opcode & 0x00F0) >> 4;
 uint8_t n = (opcode & 0x000F);
 uint8_t nn = (opcode & 0x00FF);
-uint16_t nnn = (opcode & 0x0FFF); 
+uint16_t nnn = (opcode & 0x0FFF);
+switch(f_nibble)
+{
+    
+    case 0xA:
+        i = nnn;
+        break;
+    default:
+        std::cout << "default case for opcode: " << std::hex << std::uppercase << std::setw(4) << std::setfill('0')  << opcode << std::dec << std::endl;
+        break;
 }
-
+}
 uint16_t Chip8::fetch()
 {
 uint16_t opcode = (ram[pc] << 8) | ram[pc + 1];

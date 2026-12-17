@@ -12,7 +12,10 @@ if (!test.loadProgram("roms/ibm-logo.ch8")) {
     std::cerr << "Failed to load program\n";
     return 1;
 }
-uint16_t test_hex = (test.ram[0x202] << 8) | test.ram[0x203];
-std::cout << std::setw(4) << std::setfill('0') << std::uppercase << std::hex << test_hex << std::endl; 
+test.cycle();
+test.cycle();
+std::cout << "test i: " << std::hex << std::uppercase << std::setw(4) << std::setfill('0')  << test.i << std::dec << std::endl;
+std::cout << "test pc: " << std::hex << std::uppercase << std::setw(4) << std::setfill('0')  << test.pc << std::dec << std::endl;
+
 return 0;
 }
