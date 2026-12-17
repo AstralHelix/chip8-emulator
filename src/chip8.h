@@ -17,4 +17,8 @@ public:
     uint8_t keypad[16] = {};
     
     bool loadProgram(const std::string& path);
+    
+    void cycle();
+private:    
+    uint16_t fetch();
 };

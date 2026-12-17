@@ -1,6 +1,7 @@
 #include "chip8.h"
 #include <fstream>
 #include <string>
+#include <cstdint>
 
 bool Chip8::loadProgram(const std::string& path)
 {
@@ -15,4 +16,24 @@ file.seekg(0, std::ios::beg);
  if(!file.read(reinterpret_cast<char*>(&ram[0x200]), size)) return false;
  
  return true;
+}
+
+void Chip8::cycle()
+{
+uint16_t opcode = fetch();
+uint8_t f_nibble = (opcode & 0xF000) >> 12;
+uint8_t x = (opcode & 0x0F00) >> 8;
+uint8_t y = (opcode & 0x00F0) >> 4;
+uint8_t n = (opcode & 0x000F);
+uint8_t nn = (opcode & 0x00FF);
+uint16_t nnn = (opcode & 0x0FFF); 
+}
+
+uint16_t Chip8::fetch()
+{
+uint16_t opcode = (ram[pc] << 8) | ram[pc + 1];
+pc += 2;
+
+return opcode;
+
 }
