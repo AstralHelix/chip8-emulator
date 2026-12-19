@@ -31,7 +31,15 @@ uint8_t nn = (opcode & 0x00FF);
 uint16_t nnn = (opcode & 0x0FFF);
 switch(f_nibble)
 {
-    
+    case 0x1:
+        pc = nnn;
+        break;
+    case 0x6:
+        v[x] = nn;
+        break;
+    case 0x7:
+        v[x] += nn;
+        break;
     case 0xA:
         i = nnn;
         break;
