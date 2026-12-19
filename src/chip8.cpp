@@ -13,9 +13,9 @@ if(!file) return false;
 std::streamsize size = file.tellg();
 file.seekg(0, std::ios::beg);
 
- if (size > 4096 - 0x200 || size <= 0 ) return false;
+ if (size > MEMORY_SIZE - PROGRAM_START || size <= 0 ) return false;
 
- if(!file.read(reinterpret_cast<char*>(&ram[0x200]), size)) return false;
+ if(!file.read(reinterpret_cast<char*>(&ram[PROGRAM_START]), size)) return false;
  
  return true;
 }
